@@ -1,8 +1,18 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kai Studio</title>
-<script>location.replace('https://zxvniqi.github.io/kai-studio/'+location.pathname.replace(/^\/nai-studio\/?/,'').replace(/^index\.html$/,'')+location.search+location.hash)</script>
-<meta http-equiv="refresh" content="0;url=https://zxvniqi.github.io/kai-studio/">
+<script>
+(function(){
+ var NEW='https://zxvniqi.github.io/kai-studio/',to=NEW+location.pathname.replace(/^\/nai-studio\/?/,'').replace(/^index\.html$/,'')+location.search+location.hash;
+ // older Android app builds only allow /nai-studio/ pages: serve the current site here instead of redirecting
+ var app=/NAIStudioApp/.test(navigator.userAgent)||/[?&]app=1(&|$)/.test(location.search);
+ if(!app){location.replace(to);return}
+ fetch(NEW+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+  h=h.replace(/<head>/i,'<head><base href="'+NEW+'">');document.open();document.write(h);document.close()
+ }).catch(function(){location.replace(to)});
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://zxvniqi.github.io/kai-studio/"></noscript>
 <style>body{background:#0e0f21;color:#f5f3c2;font:16px system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0}a{color:inherit}</style>
 </head><body><a href="https://zxvniqi.github.io/kai-studio/">Kai Studio →</a></body></html>
